@@ -1,0 +1,138 @@
+:root {
+  --cyan: #33f0ff;
+  --mag: #ff3fb4;
+  --yel: #ffd23f;
+  --dark: #0a0d1c;
+  --panel: rgba(10, 13, 28, 0.78);
+  --gap: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: var(--dark);
+  font-family: "Courier New", Consolas, monospace;
+  color: #e8f0ff;
+  user-select: none;
+}
+
+#game { position: fixed; inset: 0; }
+#game canvas { width: 100% !important; height: 100% !important; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+.hidden { display: none !important; }
+.invisible { visibility: hidden; }
+
+/* ---------- HUD ---------- */
+#hud { position: fixed; inset: 0; pointer-events: none; }
+
+#vignette {
+  position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(ellipse at center, rgba(255,0,0,0) 40%, rgba(255,20,40,0.85) 100%);
+}
+
+.panel {
+  position: absolute; background: var(--panel);
+  border: 3px solid var(--cyan);
+  box-shadow: 4px 4px 0 #000;
+  padding: 8px 12px;
+}
+.lbl { font-size: 12px; letter-spacing: 2px; color: var(--cyan); margin-bottom: 4px; }
+
+#panel-hp { left: 20px; bottom: 20px; width: 280px; }
+#hp-bar {
+  position: relative; height: 22px; background: #1a1f3a; border: 2px solid #000;
+}
+#hp-fill {
+  height: 100%; width: 100%; background: #3dff7a;
+  background-image: repeating-linear-gradient(90deg, rgba(0,0,0,0.35) 0 2px, transparent 2px 14px);
+  transition: width 0.08s linear;
+}
+#hp-fill.low { background-color: #ff3b3b; }
+#hp-txt {
+  position: absolute; inset: 0; text-align: center; line-height: 18px;
+  font-weight: bold; font-size: 15px; text-shadow: 2px 2px 0 #000;
+}
+#regen { font-size: 11px; color: #3dff7a; margin-top: 4px; letter-spacing: 1px; }
+
+#panel-en { right: 20px; top: 20px; border-color: var(--mag); text-align: center; min-width: 140px; }
+#panel-en .lbl { color: var(--mag); }
+#en-count { font-size: 34px; font-weight: bold; color: var(--yel); text-shadow: 3px 3px 0 #000; }
+
+.lbl.sp { margin-top: 10px; }
+#lives { display: flex; gap: 6px; justify-content: center; margin-top: 2px; }
+#lives i { width: 16px; height: 16px; background: #ff3b5c; border: 2px solid #000; box-shadow: inset -3px -3px 0 rgba(0,0,0,0.3); }
+#lives i.off { background: #2a2f4a; }
+
+#weapons { position: absolute; right: 20px; bottom: 20px; display: flex; gap: 10px; }
+.slot {
+  background: var(--panel); border: 3px solid #4a5170; color: #8b94b8;
+  padding: 8px 12px; font-size: 13px; letter-spacing: 1px; box-shadow: 4px 4px 0 #000;
+}
+.slot b { color: inherit; margin-right: 6px; opacity: 0.8; }
+.slot.active { border-color: var(--yel); color: var(--yel); background: rgba(60, 50, 0, 0.75); }
+
+#msg {
+  position: absolute; left: 50%; top: 22%; transform: translateX(-50%);
+  font-size: 28px; font-weight: bold; letter-spacing: 4px; color: var(--yel);
+  text-shadow: 3px 3px 0 #000; opacity: 0; white-space: nowrap;
+}
+#msg.big { font-size: 56px; }
+
+/* ---------- Mira ---------- */
+#crosshair { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+#crosshair .cl, #crosshair .cd { position: absolute; background: #fff; box-shadow: 0 0 0 1px #000; }
+#crosshair .t { width: 3px; height: 10px; left: -1px; top: calc(-10px - var(--gap)); }
+#crosshair .b { width: 3px; height: 10px; left: -1px; top: var(--gap); }
+#crosshair .l { width: 10px; height: 3px; top: -1px; left: calc(-10px - var(--gap)); }
+#crosshair .r { width: 10px; height: 3px; top: -1px; left: var(--gap); }
+#crosshair .cd { width: 3px; height: 3px; left: -1px; top: -1px; opacity: 0; background: #ff4a4a; }
+#crosshair.aiming .cl { background: var(--cyan); height: 7px; }
+#crosshair.aiming .l, #crosshair.aiming .r { width: 7px; height: 3px; }
+#crosshair.aiming .cd { opacity: 1; }
+
+#hitmarker { position: absolute; left: 50%; top: 50%; width: 0; height: 0; opacity: 0; }
+#hitmarker i { position: absolute; width: 10px; height: 3px; background: #fff; box-shadow: 0 0 0 1px #000; }
+#hitmarker i:nth-child(1) { transform: translate(-18px, -14px) rotate(45deg); }
+#hitmarker i:nth-child(2) { transform: translate(8px, -14px) rotate(-45deg); }
+#hitmarker i:nth-child(3) { transform: translate(-18px, 11px) rotate(-45deg); }
+#hitmarker i:nth-child(4) { transform: translate(8px, 11px) rotate(45deg); }
+#hitmarker.head i { background: #ff3b3b; width: 13px; }
+
+/* ---------- Pantallas ---------- */
+.screen {
+  position: fixed; inset: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(5, 7, 18, 0.72);
+}
+#screen-start { background: linear-gradient(rgba(5,7,18,0.55), rgba(5,7,18,0.8)); }
+.box {
+  background: var(--panel); border: 4px solid var(--cyan);
+  box-shadow: 8px 8px 0 #000; padding: 28px 40px; text-align: center; max-width: 520px; width: 92%;
+}
+.box.small { max-width: 420px; }
+.logo { font-size: 58px; letter-spacing: 6px; color: var(--yel); text-shadow: 4px 4px 0 #b3267f, 7px 7px 0 #000; line-height: 1; }
+.logo span { display: block; color: var(--cyan); text-shadow: 4px 4px 0 #1c5f8a, 7px 7px 0 #000; font-size: 44px; margin-top: 6px; letter-spacing: 12px; }
+h2 { font-size: 44px; letter-spacing: 6px; color: var(--yel); text-shadow: 4px 4px 0 #000; margin-bottom: 8px; }
+h2.win { color: #3dff7a; }
+h2.lose { color: #ff4a4a; }
+.sub { color: #b9c4e8; margin: 16px 0 18px; font-size: 14px; line-height: 1.5; }
+.controls { margin: 0 auto 22px; border-collapse: collapse; font-size: 14px; text-align: left; }
+.controls td { padding: 4px 10px; }
+.controls td:first-child { text-align: right; color: var(--cyan); white-space: nowrap; }
+kbd { background: #1d2447; border: 2px solid #4a5aa0; padding: 1px 6px; font-family: inherit; color: #fff; }
+
+.btn {
+  pointer-events: auto; cursor: pointer;
+  font-family: inherit; font-size: 22px; font-weight: bold; letter-spacing: 4px;
+  padding: 12px 34px; color: #08101e; background: var(--yel);
+  border: 4px solid #000; box-shadow: 5px 5px 0 var(--mag);
+}
+.btn:hover { background: #fff3b0; }
+.btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--mag); }
+.hint { margin-top: 14px; font-size: 12px; color: #ff8a8a; min-height: 16px; }
+
+@media (max-height: 700px) {
+  .logo { font-size: 40px; } .logo span { font-size: 30px; }
+  .controls { font-size: 12px; } .box { padding: 16px 24px; }
+}

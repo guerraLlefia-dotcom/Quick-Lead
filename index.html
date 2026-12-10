@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CUBIC STRIKE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game"></div>
+
+<div id="hud" class="hidden">
+  <div id="vignette"></div>
+  <div id="crosshair">
+    <i class="cl t"></i><i class="cl b"></i><i class="cl l"></i><i class="cl r"></i><i class="cd"></i>
+  </div>
+  <div id="hitmarker"><i></i><i></i><i></i><i></i></div>
+
+  <div id="panel-hp" class="panel">
+    <div class="lbl">INTEGRIDAD</div>
+    <div id="hp-bar"><div id="hp-fill"></div><span id="hp-txt">100</span></div>
+    <div id="regen" class="invisible">+ REGENERANDO</div>
+  </div>
+
+  <div id="panel-en" class="panel">
+    <div class="lbl">ELIMINADOS</div>
+    <div id="en-count">0</div>
+    <div class="lbl sp">VIDAS</div>
+    <div id="lives"></div>
+  </div>
+
+  <div id="weapons">
+    <div class="slot active" id="slot-pistol"><b>CLIC</b> PISTOLA</div>
+    <div class="slot" id="slot-knife"><b>F</b> CUCHILLO</div>
+  </div>
+
+  <div id="msg"></div>
+</div>
+
+<div id="screen-start" class="screen">
+  <div class="box">
+    <h1 class="logo">CUBIC<span>STRIKE</span></h1>
+    <p class="sub">Tienes 5 vidas. Los enemigos reaparecen sin parar: elimina a tantos como puedas. Un tiro a la cabeza mata al instante.</p>
+    <table class="controls">
+      <tr><td><kbd>W A S D</kbd></td><td>Moverse</td></tr>
+      <tr><td><kbd>C</kbd></td><td>Correr</td></tr>
+      <tr><td><kbd>Shift</kbd></td><td>Agacharse (apuntando: cambiar de hombro)</td></tr>
+      <tr><td><kbd>P</kbd></td><td>Primera / tercera persona</td></tr>
+      <tr><td><kbd>Espacio</kbd></td><td>Saltar</td></tr>
+      <tr><td><kbd>Ratón</kbd></td><td>Girar la cámara</td></tr>
+      <tr><td><kbd>Clic izq.</kbd></td><td>Disparar</td></tr>
+      <tr><td><kbd>Clic der.</kbd></td><td>Apuntar</td></tr>
+      <tr><td><kbd>F</kbd></td><td>Cuchillo (muerte instantánea)</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Pausa</td></tr>
+    </table>
+    <button id="btn-play" class="btn">JUGAR</button>
+    <p class="hint" id="start-hint"></p>
+  </div>
+</div>
+
+<div id="screen-pause" class="screen hidden">
+  <div class="box small">
+    <h2>PAUSA</h2>
+    <p class="sub">El ratón está liberado.</p>
+    <button id="btn-resume" class="btn">CONTINUAR</button>
+  </div>
+</div>
+
+<div id="screen-end" class="screen hidden">
+  <div class="box small">
+    <h2 id="end-title">VICTORIA</h2>
+    <p class="sub" id="end-sub"></p>
+    <button id="btn-restart" class="btn">JUGAR DE NUEVO</button>
+  </div>
+</div>
+
+<script src="lib/three.min.js"></script>
+<script>
+  if (!window.THREE) {
+    document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
+  }
+</script>
+<script src="script.js"></script>
+</body>
+</html>
