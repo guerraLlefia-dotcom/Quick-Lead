@@ -3,19 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CUBIC STRIKE</title>
+<title>QUICK LEAD</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div id="game"></div>
 
+<!-- ============ HUD de partida ============ -->
 <div id="hud" class="hidden">
   <div id="vignette"></div>
   <div id="crosshair">
     <i class="cl t"></i><i class="cl b"></i><i class="cl l"></i><i class="cl r"></i><i class="cd"></i>
   </div>
   <div id="hitmarker"><i></i><i></i><i></i><i></i></div>
+
+  <div id="timer">3:00</div>
+  <div id="feed"></div>
 
   <div id="panel-hp" class="panel">
     <div class="lbl">INTEGRIDAD</div>
@@ -24,11 +28,10 @@
   </div>
 
   <div id="panel-en" class="panel">
-    <div class="lbl">ELIMINADOS</div>
+    <div class="lbl">TUS KILLS</div>
     <div id="en-count">0</div>
-    <div class="lbl sp">VIDAS</div>
-    <div id="lives"></div>
   </div>
+  <div id="board" class="panel"></div>
 
   <div id="weapons">
     <div class="slot active" id="slot-pistol"><b>CLIC</b> PISTOLA</div>
@@ -38,40 +41,86 @@
   <div id="msg"></div>
 </div>
 
-<div id="screen-start" class="screen">
-  <div class="box">
-    <h1 class="logo">CUBIC<span>STRIKE</span></h1>
-    <p class="sub">Tienes 5 vidas. Los enemigos reaparecen sin parar: elimina a tantos como puedas. Un tiro a la cabeza mata al instante.</p>
-    <table class="controls">
-      <tr><td><kbd>W A S D</kbd></td><td>Moverse</td></tr>
-      <tr><td><kbd>C</kbd></td><td>Correr</td></tr>
-      <tr><td><kbd>Shift</kbd></td><td>Agacharse (apuntando: cambiar de hombro)</td></tr>
-      <tr><td><kbd>P</kbd></td><td>Primera / tercera persona</td></tr>
-      <tr><td><kbd>Espacio</kbd></td><td>Saltar</td></tr>
-      <tr><td><kbd>Ratón</kbd></td><td>Girar la cámara</td></tr>
-      <tr><td><kbd>Clic izq.</kbd></td><td>Disparar</td></tr>
-      <tr><td><kbd>Clic der.</kbd></td><td>Apuntar</td></tr>
-      <tr><td><kbd>F</kbd></td><td>Cuchillo (muerte instantánea)</td></tr>
-      <tr><td><kbd>Esc</kbd></td><td>Pausa</td></tr>
-    </table>
-    <button id="btn-play" class="btn">JUGAR</button>
-    <p class="hint" id="start-hint"></p>
+<!-- ============ Pantalla de título ============ -->
+<div id="screen-title" class="screen clear">
+  <div class="title-wrap">
+    <h1 class="logo">QUICK<span>LEAD</span></h1>
+    <button id="btn-title-play" class="btn big">JUGAR</button>
+    <p class="tagline">Shooter cúbico 3D · 3 minutos · gana quien consiga más kills</p>
   </div>
 </div>
 
+<!-- ============ Configuración de partida ============ -->
+<div id="screen-setup" class="screen side hidden">
+  <div class="box wide">
+    <h2>PARTIDA</h2>
+
+    <div class="grp">
+      <div class="lbl">PERSONAJES EN EL CAMPO (TÚ INCLUIDO)</div>
+      <div class="opts" id="opt-total">
+        <button class="opt" data-total="4">4</button>
+        <button class="opt sel" data-total="6">6</button>
+        <button class="opt" data-total="8">8</button>
+        <button class="opt" data-total="10">10</button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <div class="lbl">MODO</div>
+      <div class="opts" id="opt-mode">
+        <button class="opt sel" data-teams="0">TODOS CONTRA TODOS</button>
+        <button class="opt" data-teams="1">EQUIPOS</button>
+      </div>
+      <p class="desc" id="mode-desc"></p>
+    </div>
+
+    <div class="grp">
+      <div class="lbl">DURACIÓN</div>
+      <p class="desc">3 minutos. Al terminar, gana quien tenga más kills (o el equipo con más kills). Si mueres, reapareces enseguida.</p>
+    </div>
+
+    <div class="ctrl-grid">
+      <div><kbd>W A S D</kbd> mover</div>
+      <div><kbd>C</kbd> correr</div>
+      <div><kbd>Shift</kbd> agacharse</div>
+      <div><kbd>Espacio</kbd> saltar</div>
+      <div><kbd>Clic izq.</kbd> disparar</div>
+      <div><kbd>Clic der.</kbd> apuntar</div>
+      <div><kbd>Shift</kbd> apuntando: cambiar hombro</div>
+      <div><kbd>F</kbd> cuchillo</div>
+      <div><kbd>E</kbd> 1ª / 3ª persona</div>
+      <div><kbd>Esc</kbd> pausa</div>
+    </div>
+
+    <div class="row-btns">
+      <button id="btn-back" class="btn alt">VOLVER</button>
+      <button id="btn-start" class="btn">COMENZAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Pausa ============ -->
 <div id="screen-pause" class="screen hidden">
   <div class="box small">
     <h2>PAUSA</h2>
-    <p class="sub">El ratón está liberado.</p>
-    <button id="btn-resume" class="btn">CONTINUAR</button>
+    <p class="sub">El tiempo de la partida está detenido.</p>
+    <div class="row-btns">
+      <button id="btn-quit" class="btn alt">SALIR</button>
+      <button id="btn-resume" class="btn">CONTINUAR</button>
+    </div>
   </div>
 </div>
 
+<!-- ============ Resultado ============ -->
 <div id="screen-end" class="screen hidden">
-  <div class="box small">
+  <div class="box wide">
     <h2 id="end-title">VICTORIA</h2>
     <p class="sub" id="end-sub"></p>
-    <button id="btn-restart" class="btn">JUGAR DE NUEVO</button>
+    <table id="end-table"></table>
+    <div class="row-btns">
+      <button id="btn-menu" class="btn alt">MENÚ</button>
+      <button id="btn-again" class="btn">REVANCHA</button>
+    </div>
   </div>
 </div>
 

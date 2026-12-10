@@ -59,11 +59,6 @@ html, body {
 #panel-en .lbl { color: var(--mag); }
 #en-count { font-size: 34px; font-weight: bold; color: var(--yel); text-shadow: 3px 3px 0 #000; }
 
-.lbl.sp { margin-top: 10px; }
-#lives { display: flex; gap: 6px; justify-content: center; margin-top: 2px; }
-#lives i { width: 16px; height: 16px; background: #ff3b5c; border: 2px solid #000; box-shadow: inset -3px -3px 0 rgba(0,0,0,0.3); }
-#lives i.off { background: #2a2f4a; }
-
 #weapons { position: absolute; right: 20px; bottom: 20px; display: flex; gap: 10px; }
 .slot {
   background: var(--panel); border: 3px solid #4a5170; color: #8b94b8;
@@ -135,4 +130,60 @@ kbd { background: #1d2447; border: 2px solid #4a5aa0; padding: 1px 6px; font-fam
 @media (max-height: 700px) {
   .logo { font-size: 40px; } .logo span { font-size: 30px; }
   .controls { font-size: 12px; } .box { padding: 16px 24px; }
+}
+
+
+/* ---------- Quick Lead: título, ajustes, marcador, resultado ---------- */
+.screen.clear { background: radial-gradient(ellipse at center, rgba(5,7,18,0) 30%, rgba(5,7,18,0.65) 100%); }
+.title-wrap { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.title-wrap .logo { font-size: 110px; }
+.title-wrap .logo span { font-size: 84px; letter-spacing: 20px; margin-top: 8px; }
+.btn.big { font-size: 34px; padding: 16px 70px; }
+.tagline { color: #cfe0ff; font-size: 14px; letter-spacing: 2px; text-shadow: 2px 2px 0 #000; }
+.screen.side { justify-content: flex-end; padding-right: 4vw; background: linear-gradient(90deg, rgba(5,7,18,0), rgba(5,7,18,0.55)); }
+.box.wide { max-width: 560px; max-height: 94vh; overflow-y: auto; text-align: left; }
+.box.wide h2 { text-align: center; }
+.grp { margin-bottom: 14px; }
+.grp .lbl { margin-bottom: 6px; }
+.opts { display: flex; gap: 8px; flex-wrap: wrap; }
+.opt {
+  pointer-events: auto; cursor: pointer; font-family: inherit; font-weight: bold; font-size: 16px; letter-spacing: 2px;
+  padding: 8px 18px; color: #9fb0e0; background: #151a35; border: 3px solid #3a4580; box-shadow: 3px 3px 0 #000;
+}
+.opt:hover { color: #fff; border-color: var(--cyan); }
+.opt.sel { color: #08101e; background: var(--cyan); border-color: #000; }
+.desc { color: #b9c4e8; font-size: 13px; line-height: 1.5; margin-top: 8px; }
+.ctrl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; font-size: 12px; color: #b9c4e8; margin: 10px 0 16px; }
+.row-btns { display: flex; gap: 14px; justify-content: center; margin-top: 6px; }
+.btn.alt { background: #2a3160; color: #dfe6ff; box-shadow: 5px 5px 0 #000; }
+.btn.alt:hover { background: #3a4590; }
+
+#timer {
+  position: absolute; left: 50%; top: 14px; transform: translateX(-50%);
+  font-size: 40px; font-weight: bold; letter-spacing: 4px; color: #fff; text-shadow: 3px 3px 0 #000;
+  background: var(--panel); border: 3px solid var(--yel); padding: 2px 18px; box-shadow: 4px 4px 0 #000;
+}
+#timer.warn { color: #ff4a4a; border-color: #ff4a4a; animation: blink 0.5s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0.55; } }
+
+#board { right: 20px; top: 128px; width: 230px; padding: 6px 8px; font-size: 13px; border-color: #4a5aa0; }
+#board .tm { display: flex; justify-content: space-between; font-weight: bold; padding: 2px 4px 6px; letter-spacing: 1px; }
+#board .row { display: flex; align-items: center; gap: 6px; padding: 2px 4px; border-left: 4px solid transparent; }
+#board .row i { width: 10px; height: 10px; border: 1px solid #000; flex: none; }
+#board .row span { flex: 1; }
+#board .row b { color: var(--yel); }
+#board .row.me { background: rgba(255,210,63,0.15); }
+#board .row.dead { opacity: 0.45; }
+
+#feed { position: absolute; left: 20px; top: 20px; font-size: 14px; text-shadow: 2px 2px 0 #000; line-height: 1.6; }
+#feed div { background: rgba(10,13,28,0.6); padding: 1px 8px; margin-bottom: 2px; width: fit-content; }
+
+#end-table { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: 14px; }
+#end-table th { color: var(--cyan); font-size: 11px; letter-spacing: 2px; text-align: left; padding: 3px 6px; }
+#end-table td { padding: 4px 6px; border-top: 1px solid #2a3160; }
+#end-table td i { display: inline-block; width: 10px; height: 10px; border: 1px solid #000; margin-right: 8px; }
+#end-table tr.me td { color: var(--yel); background: rgba(255,210,63,0.12); }
+
+@media (max-height: 700px) {
+  .title-wrap .logo { font-size: 70px; } .title-wrap .logo span { font-size: 52px; }
 }

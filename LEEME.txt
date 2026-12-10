@@ -1,21 +1,23 @@
-CUBIC STRIKE - Shooter 3D en tercera persona (HTML + CSS + JavaScript + Three.js)
+QUICK LEAD - Shooter 3D en tercera persona (HTML + CSS + JavaScript + Three.js)
 
 CÓMO JUGAR
 1. Descomprime el ZIP.
 2. Abre index.html con Chrome, Edge o Firefox. Three.js va incluido en lib/three.min.js
    (si falta, se carga por CDN). Funciona sin internet.
-   Opcional (recomendado si el navegador bloquea algo): en esta carpeta ejecuta
-       python -m http.server 8000
-   y abre http://localhost:8000
-3. Pulsa JUGAR. El ratón queda capturado (Pointer Lock). ESC pausa.
+   Opcional: en esta carpeta ejecuta  python -m http.server 8000  y abre http://localhost:8000
+3. Pantalla de título -> JUGAR -> elige personajes (4, 6, 8 o 10) y modo
+   (Todos contra todos / Equipos) -> COMENZAR. El ratón queda capturado. ESC pausa.
+
+PARTIDA
+- 3 minutos. Gana quien consiga más kills (o el equipo con más kills). Empate si igualan.
+- Si mueres reapareces a los pocos segundos en otro punto del mapa; los bots también.
+- Equipos: 2 equipos (ALFA y OMEGA) con el mismo número de jugadores, siempre con fuego amigo
+  (matar a un compañero no suma). Los compañeros se reconocen por el rombo de color sobre la cabeza.
+- Cabeza: muerte instantánea. Torso o extremidades: 3 impactos (bots). Cuchillo: muerte instantánea.
 
 CONTROLES
-W A S D mover | C correr | Shift agacharse (apuntando: cambia de hombro) | P primera persona | Espacio saltar | Ratón cámara
-Clic izq. disparar | Clic der. apuntar | F cuchillo | ESC pausa
+W A S D mover | C correr | Shift agacharse | Espacio saltar | Ratón cámara
+Clic izq. disparar | Clic der. apuntar | Shift (apuntando) cambiar de hombro
+F cuchillo | E primera / tercera persona | ESC pausa
 
-REGLAS
-- Modo supervivencia: tienes 5 vidas. Al morir renaces en otro punto del mapa; los enemigos
-  eliminados reaparecen en puntos aleatorios. Gana quien elimine a más enemigos antes de perder las 5 vidas.
-- Cabeza: muerte instantánea. Torso o extremidades: 3 impactos. Cuchillo: muerte instantánea.
-- La vida se regenera rápido tras 3 s sin recibir daño.
-- Ajustes rápidos (resolución, sensibilidad, daño enemigo...) en el objeto CFG al inicio de script.js.
+Ajustes rápidos (velocidad de balas, daño, reaparición...) en el objeto CFG al inicio de script.js.
