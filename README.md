@@ -1,2 +1,2 @@
 # Quick-Lead
-Juego shooter de disparos ambientado en gráficos de cubos y retro
+A shooter with a cubic and retro stetic

@@ -17,7 +17,31 @@ PARTIDA
 
 CONTROLES
 W A S D mover | C correr | Shift agacharse | Espacio saltar | Ratón cámara
-Clic izq. disparar | Clic der. apuntar | Shift (apuntando) cambiar de hombro
+Clic izq. disparar | Clic der. apuntar | Q (apuntando) cambiar de hombro
 F cuchillo | E primera / tercera persona | ESC pausa
 
 Ajustes rápidos (velocidad de balas, daño, reaparición...) en el objeto CFG al inicio de script.js.
+
+IA: los bots tienen puntería exacta (cabeza o cuerpo al azar), usan el cuchillo si hay un enemigo cerca
+y reaccionan entre 0.5 y 1.5 s tras detectar a un enemigo.
+
+
+MULTIJUGADOR EN RED LOCAL (LAN)
+================================
+Quick Lead ahora incluye una primera integración de salas LAN con Node.js, Express y Socket.IO.
+
+1. Instala Node.js LTS.
+2. Descarga/clona el repositorio en el PC que hará de anfitrión.
+3. Abre una terminal en la carpeta del proyecto y ejecuta:
+   npm install
+   npm start
+4. En el firewall de Windows permite Node.js en redes privadas.
+5. El anfitrión abre http://localhost:3000, selecciona MULTIJUGADOR LAN, escribe su nombre, elige el total de personajes y pulsa CREAR SALA.
+6. Los demás equipos conectados a la misma red Wi-Fi/LAN abren http://IP-LOCAL-DEL-ANFITRION:3000, eligen MULTIJUGADOR LAN, escriben su nombre y el código de sala.
+7. El anfitrión pulsa COMENZAR PARTIDA.
+
+El servidor escucha en todas las interfaces de red (0.0.0.0). La IP local se puede consultar con ipconfig (Windows) o ip addr (Linux).
+
+NOTA DE ESTA PRIMERA VERSIÓN
+----------------------------
+Esta entrega incorpora creación/unión de salas, límite de plazas, nombres y retransmisión de posición/rotación/animación de jugadores. Los bots siguen ocupando las plazas libres en cada cliente. La sincronización autoritativa de daño, disparos, muertes, puntuaciones y respawns entre clientes todavía requiere una siguiente iteración; el combate local existente se conserva.
